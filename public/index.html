@@ -41,6 +41,12 @@ footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1p
 #chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 #chips button{border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
 form{display:flex;gap:8px}
+#att,#pic,#mic{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;min-width:44px;flex:none;cursor:pointer;font:inherit;font-size:1.05rem}
+#att:disabled,#pic:disabled,#mic:disabled{opacity:.5}
+#mic.rec{background:var(--hi);color:#fff;border-color:var(--hi);padding:0 12px;font-size:.85rem}
+#tray{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pill{background:var(--bot);border-radius:99px;padding:4px 12px;font-size:.85rem;cursor:pointer}
+.rm ul{margin:4px 0 4px 11px;padding-left:18px}
 #inp{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text);font:inherit}
 #send{border:0;background:var(--accent);color:var(--accent-t);border-radius:99px;padding:0 20px;font:inherit;font-weight:700;cursor:pointer}
 #send:disabled{opacity:.5}
@@ -54,7 +60,7 @@ form{display:flex;gap:8px}
 </div></header>
 <div id="chat" aria-live="polite"></div>
 <footer><div class="wrap"><div id="chips"></div>
-<form id="f"><input id="inp" autocomplete="off" placeholder="Type your answer…"><button id="send">Send</button></form></div></footer>
+<div id="tray"></div><form id="f"><button type="button" id="att" title="Attach PDF, Word or text file">📎</button><button type="button" id="pic" title="Add a photo or image">🖼</button><button type="button" id="mic" title="Record a voice message">🎤</button><input type="file" id="file" hidden multiple accept=".pdf,.txt,.md,.docx"><input type="file" id="img" hidden multiple accept="image/*"><input id="inp" autocomplete="off" placeholder="Type your answer…"><button id="send">Send</button></form></div></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -73,7 +79,7 @@ function load(){try{const s=JSON.parse(localStorage.getItem('btc_v2')||'null');i
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function msg(text,who){const m=el('div','m '+who,text);chat.appendChild(m);m.scrollIntoView({block:'end',behavior:'smooth'});return m}
 function setChips(list){const c=$('chips');c.textContent='';(list||[]).forEach(t=>{const b=el('button',null,t);b.type='button';b.onclick=()=>submit(t);c.appendChild(b)})}
-function busy(v){$('send').disabled=v;$('inp').disabled=v}
+function busy(v){['send','inp','att','pic','mic'].forEach(i=>$(i).disabled=v)}
 
 function showStep(){
 const s=STEPS[S.step];msg(s.q,'b');setChips(s.chips);$('inp').placeholder=s.ph||'Type your answer…';
@@ -131,24 +137,78 @@ setChips(['Make me a weekly schedule','What should I learn first?','Which skills
 finally{busy(false)}
 }
 
-async function ask(text){
-busy(true);setChips([]);S.hist.push({role:'user',content:text});
+async function support(text,files){
+busy(true);setChips([]);
+S.hist.push({role:'user',content:text+(files.length?' [attached: '+files.map(a=>a.file.name).join(', ')+']':'')});
 const w=msg('Thinking','b');w.classList.add('dots');
 try{
-const r=await api('/api/chat',{profile:S.p,roadmap:S.rm,done:Object.keys(S.done).filter(k=>S.done[k]),history:S.hist.slice(-8)});
-w.classList.remove('dots');w.textContent=r.reply;S.hist.push({role:'assistant',content:r.reply});save();
-setChips(['Explain simply','What next?','Give me a 4-week plan']);
-}catch(e){w.classList.remove('dots');w.textContent=(e&&e.code)||'I couldn’t answer just now. Please try again.'}
+const fd=new FormData();
+fd.append('message',text);fd.append('profile',JSON.stringify(S.p));fd.append('roadmap',JSON.stringify(S.rm||{}));
+fd.append('done',JSON.stringify(Object.keys(S.done).filter(k=>S.done[k])));fd.append('history',JSON.stringify(S.hist.slice(-9,-1)));
+files.forEach(a=>fd.append('files',a.file,a.file.name));
+const r=await fetch('/api/chat',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));
+if(!r.ok)throw {code:j.error||('HTTP '+r.status)};
+w.classList.remove('dots');w.textContent=j.reply;S.hist.push({role:'assistant',content:j.reply});save();
+if(S.rm)setChips(['Explain simply','What next?','Give me a 4-week plan']);else if(STEPS[S.step])setChips(STEPS[S.step].chips);
+}catch(e){w.classList.remove('dots');w.textContent=(e&&e.code)||'I couldn’t answer just now. Please try again.';if(!S.rm&&STEPS[S.step])setChips(STEPS[S.step].chips)}
 finally{busy(false);$('inp').focus()}
 }
 
 function submit(text){
-text=(text||'').trim();if(!text||$('send').disabled)return;$('inp').value='';msg(text,'u');
-if(S.rm){ask(text);return}
+text=(text||'').trim();if($('send').disabled)return;
+const files=pend.slice();if(!text&&!files.length)return;
+$('inp').value='';pend=[];drawTray();
+msg((text||'')+(files.length?(text?'\n':'')+files.map(a=>a.label).join('\n'):''),'u');
+if(files.length||S.rm){support(text||'Please look at what I sent and tell me what stands out and what I should do next.',files);return}
 if(S.retry){S.retry=false;build();return}
 const s=STEPS[S.step];S.p[s.k]=text;S.step++;save();
 if(S.step<STEPS.length)showStep();else build();
 }
+
+let pend=[];
+function drawTray(){const t=$('tray');t.textContent='';pend.forEach((a,i)=>{const c=el('span','pill',a.label+'  ✕');c.title='Remove';c.onclick=()=>{pend.splice(i,1);drawTray()};t.appendChild(c)})}
+function addFiles(list){for(const f of list){
+if(pend.length>=4){msg('You can attach up to 4 items per message.','b');break}
+if(f.size>4*1024*1024){msg('“'+f.name+'” is over 4 MB. Please use a smaller file.','b');continue}
+pend.push({file:f,label:(f.type.startsWith('image/')?'🖼 ':f.type.startsWith('audio/')?'🎤 ':'📎 ')+f.name})}drawTray()}
+$('att').onclick=()=>$('file').click();
+$('file').onchange=()=>{addFiles($('file').files);$('file').value=''};
+$('pic').onclick=()=>$('img').click();
+$('img').onchange=()=>{addFiles($('img').files);$('img').value=''};
+
+// Voice: record in the browser, convert to 16 kHz mono WAV (works everywhere), then attach.
+async function toWav(blob){
+const ctx=new (window.AudioContext||window.webkitAudioContext)();
+const dec=await ctx.decodeAudioData(await blob.arrayBuffer());ctx.close();
+const rate=16000,off=new OfflineAudioContext(1,Math.max(1,Math.ceil(dec.duration*rate)),rate);
+const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+const d=(await off.startRendering()).getChannelData(0);
+const v=new DataView(new ArrayBuffer(44+d.length*2));
+const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
+for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+return v.buffer;
+}
+let rec=null,recTimer=null,recStart=0;
+$('mic').onclick=async()=>{
+if(rec){rec.stop();return}
+try{
+const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+const chunks=[];const mr=new MediaRecorder(stream);rec=mr;
+mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+mr.onstop=async()=>{
+stream.getTracks().forEach(t=>t.stop());clearInterval(recTimer);rec=null;
+const secs=Math.round((Date.now()-recStart)/1000);$('mic').classList.remove('rec');$('mic').textContent='🎤';
+try{const wav=await toWav(new Blob(chunks));
+addFiles([new File([wav],'voice-message.wav',{type:'audio/wav'})]);
+const last=pend[pend.length-1];if(last&&last.file.name==='voice-message.wav'){last.label='🎤 Voice message ('+secs+'s)';drawTray()}
+}catch(e){msg('I couldn’t process that recording. Please try again.','b')}
+};
+mr.start();recStart=Date.now();$('mic').classList.add('rec');$('mic').textContent='⏹ 0s';
+recTimer=setInterval(()=>{const s=Math.round((Date.now()-recStart)/1000);$('mic').textContent='⏹ '+s+'s';if(s>=120)mr.stop()},500);
+}catch(e){msg('I can’t use the microphone. Please allow microphone access in your browser and try again.','b')}
+};
 
 $('f').addEventListener('submit',e=>{e.preventDefault();submit($('inp').value)});
 $('reset').onclick=()=>{try{localStorage.removeItem('btc_v2')}catch(e){}S={step:0,p:{},rm:null,done:{},hist:[]};chat.textContent='';$('bar').style.display='none';$('plabel').style.display='none';showStep()};

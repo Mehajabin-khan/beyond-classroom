@@ -14,6 +14,11 @@ See **SETUP-CHECKLIST.md** for the step-by-step list with a tick box for every c
     npm start
 Open http://localhost:3000  (and http://localhost:3000/api/health to check the key is loaded)
 
+## One support chat for every kind of input
+Students can send text, PDF/Word/text documents, photos or images, and voice messages (recorded in the
+browser) in one message. Up to 4 items per message, 4 MB each. Files are read in memory and never saved.
+The mentor answers using the student's profile and roadmap, in the language the student uses.
+
 ## Files
 | File | Purpose |
 |------|---------|
