@@ -3,221 +3,224 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Beyond the Classroom – AI Mentor</title>
+<title>Beyond the Classroom | Career Mentorship for University Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#5d6577;--accent:#4f46e5;--accent-t:#fff;--line:#e3e6ee;--bot:#eceefa;--hi:#e11d48;--md:#d97706;--lo:#059669;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c1f2b;--text:#eceef5;--muted:#9aa2b6;--accent:#818cf8;--accent-t:#12141c;--line:#2d3243;--bot:#262a3a}}
-:root[data-theme="dark"]{--bg:#12141c;--card:#1c1f2b;--text:#eceef5;--muted:#9aa2b6;--accent:#818cf8;--accent-t:#12141c;--line:#2d3243;--bot:#262a3a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line);padding:10px 16px}
-.wrap{max-width:760px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font-size:1.1rem;margin:0}
-.link{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem;text-decoration:underline;padding:4px}
-.bar{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden;display:none}
-.bar i{display:block;height:100%;width:0;background:var(--lo);transition:width .4s}
-#plabel{font-size:.78rem;color:var(--muted);display:none}
-#chat{max-width:760px;margin:0 auto;padding:16px 16px 200px}
-.m{max-width:88%;padding:10px 14px;border-radius:16px;margin:8px 0;white-space:pre-wrap;word-wrap:break-word}
-.m.b{background:var(--bot);border-bottom-left-radius:4px}
-.m.u{background:var(--accent);color:var(--accent-t);margin-left:auto;border-bottom-right-radius:4px}
-.rm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.rm h2{font-size:1.05rem;margin:0 0 6px}
-.rm h3{font-size:.95rem;margin:14px 0 2px;border-left:3px solid var(--accent);padding-left:8px}
-.sec{color:var(--muted);font-size:.85rem;margin:0 0 4px 11px}
-.gap{padding:6px 0;border-top:1px solid var(--line);font-size:.92rem}
-.tag{font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid currentColor;margin-right:6px;text-transform:uppercase}
-.high{color:var(--hi)}.medium{color:var(--md)}.low{color:var(--lo)}
-.item{display:flex;align-items:flex-start;gap:8px;padding:6px 0 6px 11px}
-.item input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
-.item.done span{text-decoration:line-through;opacity:.55}
-.ask{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--accent);border-radius:99px;font-size:.78rem;padding:2px 10px;cursor:pointer}
-a{color:var(--accent)}
-.proj{margin:4px 0 0 11px;font-size:.9rem}
-footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
-#chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-#chips button{border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
-form{display:flex;gap:8px}
-#att,#pic,#mic{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;min-width:44px;flex:none;cursor:pointer;font:inherit;font-size:1.05rem}
-#att:disabled,#pic:disabled,#mic:disabled{opacity:.5}
-#mic.rec{background:var(--hi);color:#fff;border-color:var(--hi);padding:0 12px;font-size:.85rem}
-#tray{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.pill{background:var(--bot);border-radius:99px;padding:4px 12px;font-size:.85rem;cursor:pointer}
-.rm ul{margin:4px 0 4px 11px;padding-left:18px}
-#inp{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text);font:inherit}
-#send{border:0;background:var(--accent);color:var(--accent-t);border-radius:99px;padding:0 20px;font:inherit;font-weight:700;cursor:pointer}
-#send:disabled{opacity:.5}
-.dots::after{content:"…";animation:b 1s infinite}@keyframes b{50%{opacity:.2}}
+:root{--bg:#f7f5f0;--paper:#fff;--ink:#14213d;--muted:#5d6678;--gold:#a97c1f;--gold2:#d4ac55;--line:#e5e0d3;--soft:#efece3;--ub:#14213d;--ubt:#fff;--hi:#b4322f;--md:#a97c1f;--ok:#2f7d57;
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1324;--paper:#121c33;--ink:#edf0f7;--muted:#98a3ba;--gold:#d4ac55;--gold2:#e8c77c;--line:#233152;--soft:#17233f;--ub:#25396a;--ubt:#fff;--hi:#e0706c;--ok:#5cb88b}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid var(--line);background:var(--paper)}
+.brand{font:600 1.2rem var(--serif);letter-spacing:.01em}.brand small{display:block;font:500 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:1px}
+.hb{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 16px;font:500 .82rem var(--sans);cursor:pointer;transition:.2s}.hb:hover{border-color:var(--gold);color:var(--gold)}
+#tog{display:none;margin-right:8px}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:380px 1fr}
+#side{overflow:auto;padding:22px 22px 30px;border-right:1px solid var(--line);background:var(--paper)}
+body:not(.hero) #side{animation:sin .6s cubic-bezier(.2,.7,.2,1)}@keyframes sin{from{opacity:0;transform:translateX(-24px)}}
+#main{display:flex;flex-direction:column;min-height:0;position:relative}
+#chat{flex:1;overflow:auto;padding:26px 32px}
+.eyebrow{font:600 .68rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.sh{font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;display:flex;align-items:center;gap:10px}.sh::after{content:"";flex:1;height:1px;background:var(--line)}.sh:first-child{margin-top:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.st{border-top:2px solid var(--line);padding-top:8px;font-size:.78rem;color:var(--muted);transition:.5s}.st b{display:block;font:600 1rem var(--serif);color:var(--muted)}
+.st.on{border-color:var(--gold)}.st.on,.st.on b{color:var(--ink)}.st.on b{color:var(--gold)}
+.bar{height:3px;background:var(--line);margin:6px 0 4px;position:relative}.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.sm{font-size:.78rem;color:var(--muted)}
+.fl{display:block;font:500 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.fi{width:100%;padding:6px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:.95rem;border-radius:0;transition:.3s}
+.fi:focus{outline:0;border-color:var(--gold)}.fi.flash{border-color:var(--ok);background:rgba(47,125,87,.1)}.fi::placeholder{color:var(--muted);opacity:.55;font-size:.85rem}
+.big{width:100%;margin-top:18px;padding:12px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font:600 .85rem var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.big:hover:not(:disabled){background:var(--gold);color:#fff;transform:translateY(-1px)}.big:disabled{opacity:.35;cursor:not-allowed}
+.pct{font:600 1.7rem var(--serif);color:var(--gold)}
+.gap{padding:8px 0;border-top:1px solid var(--line);font-size:.86rem}.gap:first-of-type{border:0}
+.tag{font:600 .6rem var(--sans);padding:2px 7px;border-radius:3px;border:1px solid currentColor;margin-right:7px;text-transform:uppercase;letter-spacing:.08em}
+.high{color:var(--hi)}.medium{color:var(--md)}.low{color:var(--ok)}
+.ph{position:relative;padding:0 0 18px 38px;border-left:1px solid var(--line);margin-left:13px}.ph:last-child{border-color:transparent}
+.ph .n{position:absolute;left:-14px;top:-2px;width:27px;height:27px;border-radius:50%;background:var(--paper);border:1px solid var(--gold);color:var(--gold);font:600 .72rem var(--serif);display:grid;place-items:center}
+.ph h3{font:600 1rem var(--serif);margin:0}.sec{color:var(--muted);font-size:.82rem}
+.item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:.86rem}
+.item input{appearance:none;flex:none;width:17px;height:17px;margin-top:3px;border:1.5px solid var(--muted);border-radius:3px;cursor:pointer;position:relative;transition:.2s}
+.item input:checked{background:var(--gold);border-color:var(--gold)}.item input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.item.done .t{text-decoration:line-through;opacity:.5}.why{display:block;color:var(--muted);font-size:.78rem;margin-top:1px}
+.ask{margin-left:auto;flex:none;border:0;background:none;color:var(--gold);font:600 .72rem var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:2px 0}
+a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.m{max-width:760px;margin:0 0 20px;animation:up .4s ease both}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.m.b{border-left:2px solid var(--gold);padding-left:16px}.m .who{font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.m p{margin:0 0 8px}.m p:last-child{margin:0}.m ul{margin:4px 0 8px;padding-left:20px}.m li{margin-bottom:3px}
+.m.u{margin-left:auto;background:var(--ub);color:var(--ubt);padding:11px 16px;border-radius:12px 12px 2px 12px;white-space:pre-wrap;width:fit-content}
+.dots::after{content:"...";animation:bl 1.1s infinite}@keyframes bl{50%{opacity:.25}}
+/* hero */
+.hero #chat{display:flex;align-items:center;justify-content:center}.hero .app{grid-template-columns:1fr}.hero #side{display:none}
+.hero #main::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 10%,rgba(212,172,85,.2),transparent 70%),radial-gradient(500px 320px at 90% 80%,rgba(20,33,61,.12),transparent 70%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-24px,16px) scale(1.06)}}
+#hero{position:relative;max-width:780px;width:100%}
+#hero h1{font:500 clamp(2.1rem,5.4vw,3.6rem)/1.08 var(--serif);margin:0 0 16px;letter-spacing:-.01em}#hero h1 em{color:var(--gold);font-style:italic}
+#hero p.lead{font-size:1.08rem;color:var(--muted);max-width:560px;margin:0 0 26px}
+.start{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sc{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:.3s cubic-bezier(.2,.7,.2,1);animation:up .6s ease both}
+.sc:nth-child(2){animation-delay:.08s}.sc:nth-child(3){animation-delay:.16s}.sc:nth-child(4){animation-delay:.24s}
+.sc:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(20,33,61,.35)}
+.sc small{font:600 .66rem var(--sans);letter-spacing:.16em;color:var(--gold)}.sc b{display:block;font:600 1.05rem var(--serif);margin:3px 0 2px}.sc span{color:var(--muted);font-size:.84rem}
+footer{position:relative;padding:12px 32px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--paper)}
+#chips,#tray{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#chips:empty,#tray:empty{display:none}
+#chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 15px;font:500 .82rem var(--sans);cursor:pointer;transition:.2s}
+#chips button:hover{border-color:var(--gold);color:var(--gold)}
+.pill{background:var(--soft);border-radius:4px;padding:4px 11px;font-size:.8rem;cursor:pointer}
+form{display:flex;gap:8px;align-items:center;max-width:900px}
+#inp{flex:1;min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;transition:.25s}#inp:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,124,31,.15)}
+.ib{width:42px;height:42px;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;cursor:pointer;display:grid;place-items:center;font:600 .75rem var(--sans);transition:.2s}
+.ib:hover:not(:disabled){color:var(--gold);border-color:var(--gold)}.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#mic.rec{width:auto;padding:0 12px;background:var(--hi);color:#fff;border-color:var(--hi)}
+#send{height:42px;border:0;background:var(--ink);color:var(--bg);border-radius:8px;padding:0 22px;font:600 .82rem var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.25s}#send:hover:not(:disabled){background:var(--gold);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:860px){.app{grid-template-columns:1fr}#side{display:none;border:0}body.plan #side{display:block}body.plan #main{display:none}#tog{display:inline-block}.start{grid-template-columns:1fr}#chat{padding:20px 16px}footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}header{padding:12px 16px}.hero #chat{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<header><div class="wrap">
-<div class="top"><h1>🎓 Beyond the Classroom</h1><button class="link" id="reset">Start over</button></div>
-<div id="plabel"></div><div class="bar" id="bar"><i id="fill"></i></div>
-</div></header>
-<div id="chat" aria-live="polite"></div>
-<footer><div class="wrap"><div id="chips"></div>
-<div id="tray"></div><form id="f"><button type="button" id="att" title="Attach PDF, Word or text file">📎</button><button type="button" id="pic" title="Add a photo or image">🖼</button><button type="button" id="mic" title="Record a voice message">🎤</button><input type="file" id="file" hidden multiple accept=".pdf,.txt,.md,.docx"><input type="file" id="img" hidden multiple accept="image/*"><input id="inp" autocomplete="off" placeholder="Type your answer…"><button id="send">Send</button></form></div></footer>
-
+<body class="hero">
+<header><div class="brand">Beyond the Classroom<small>Career mentorship for university students</small></div>
+<div><button class="hb" id="tog">Profile and plan</button><button class="hb" id="reset">New session</button></div></header>
+<div class="app">
+<aside id="side">
+<div class="sh">Your journey</div><div class="steps" id="steps"></div>
+<div class="sh">Student profile</div><div class="pct" id="pp">0%</div><div class="bar"><i id="pf"></i></div><div class="sm" id="pl"></div><div id="fields"></div>
+<button class="big" id="build">Build my roadmap</button>
+<div id="plan"></div>
+</aside>
+<section id="main"><div id="chat" aria-live="polite"></div>
+<footer><div id="chips"></div><div id="tray"></div>
+<form id="f"><button type="button" class="ib" id="att" title="Attach a document"></button><button type="button" class="ib" id="pic" title="Add an image"></button><button type="button" class="ib" id="mic" title="Record a voice message"></button>
+<input type="file" id="file" hidden multiple accept=".pdf,.txt,.md,.docx"><input type="file" id="img" hidden multiple accept="image/*">
+<input id="inp" autocomplete="off" placeholder="Write a message, or attach a file or voice note"><button id="send">Send</button></form></footer></section>
+</div>
 <script>
 const $=id=>document.getElementById(id);
-const chat=$('chat');
-const STEPS=[
-{k:'level',q:"Hi! I’m your AI career mentor 👋 Let’s find what you should learn beyond the classroom. First, what’s your current education level?",chips:["High school","Diploma","Bachelor’s (studying)","Bachelor’s (done)","Master’s","PhD"]},
-{k:'field',q:"Nice. What’s your field or major?",ph:"e.g. Computer Science, Economics, Biology"},
-{k:'goal',q:"What do you want to become or do after studies? Pick one or type your own.",chips:["Not sure yet","Get a great job","Freelance / earn online","Start a business","Research / higher studies"]},
-{k:'hours',q:"How much time can you study each week?",chips:["3–5 hours","6–10 hours","11–20 hours","20+ hours"]},
-{k:'skills',q:"Last one: which skills do you already have? (tools, languages, hobbies, anything)",chips:["Nothing yet"],ph:"e.g. Python basics, Excel, public speaking"}
-];
-let S={step:0,p:{},rm:null,done:{},hist:[]};
-function save(){try{localStorage.setItem('btc_v2',JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('btc_v2')||'null');if(s&&s.p)S=s}catch(e){}}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const IC={att:'<svg viewBox="0 0 24 24"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l9-9a3.7 3.7 0 015.2 5.2l-9 9a1.8 1.8 0 01-2.6-2.6l8.2-8.2"/></svg>',pic:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>',mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>'};
+['att','pic','mic'].forEach(k=>$(k).innerHTML=IC[k]);
+const FIELDS=[['name','Name'],['university','University'],['field','Major or field'],['level','Education level'],['semester','Semester'],['goal','Career goal'],['hours','Study time per week'],['skills','Current skills'],['country','Country']];
+const GREET='Welcome. I am your career mentor. Tell me about your studies, your interests and where you would like to go. You can write, record a voice note, or share a CV, project or image whenever you like.';
+let S={p:{},rm:null,done:{},hist:[]},pend=[];
+const save=()=>{try{localStorage.setItem('btc_v4',JSON.stringify(S))}catch(e){}};
+(()=>{try{const s=JSON.parse(localStorage.getItem('btc_v4')||'null');if(s&&s.p)S=s}catch(e){}})();
 
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function msg(text,who){const m=el('div','m '+who,text);chat.appendChild(m);m.scrollIntoView({block:'end',behavior:'smooth'});return m}
-function setChips(list){const c=$('chips');c.textContent='';(list||[]).forEach(t=>{const b=el('button',null,t);b.type='button';b.onclick=()=>submit(t);c.appendChild(b)})}
-function busy(v){['send','inp','att','pic','mic'].forEach(i=>$(i).disabled=v)}
+function inline(n,s){s.split(/\*\*(.+?)\*\*/g).forEach((x,i)=>{if(!x)return;n.appendChild(i%2?el('strong',null,x):document.createTextNode(x))})}
+function md(t){const f=document.createDocumentFragment();let ul=null;
+String(t).split('\n').forEach(l=>{l=l.trim();if(!l){ul=null;return}const m=l.match(/^([-*•]|\d+[.)])\s+(.*)/);
+if(m){if(!ul){ul=el('ul');f.appendChild(ul)}const li=el('li');inline(li,m[2]);ul.appendChild(li)}else{ul=null;const p=el('p');inline(p,l);f.appendChild(p)}});return f}
+const chat=$('chat'),scroll=()=>{chat.scrollTop=chat.scrollHeight};
+function msg(text,who){const m=el('div','m '+who);let body=m;
+if(who==='b'){m.appendChild(el('div','who','Mentor'));body=el('div','bd');body.appendChild(md(text));m.appendChild(body)}else m.textContent=text;
+chat.appendChild(m);scroll();return body}
+const gone=w=>w.parentNode.remove();
+function typeOut(m,text){return new Promise(res=>{let i=0;const step=Math.max(4,Math.ceil(text.length/70));
+const t=setInterval(()=>{i+=step;m.textContent='';m.appendChild(md(text.slice(0,i)));scroll();if(i>=text.length){clearInterval(t);res()}},18)})}
+function setChips(list){const c=$('chips');c.textContent='';(list||[]).forEach(t=>{const o=typeof t==='string'?{label:t}:t;const b=el('button',null,o.label);b.type='button';b.onclick=()=>o.fn?o.fn():submit(o.label);c.appendChild(b)})}
+function busy(v){['send','inp','att','pic','mic','build'].forEach(i=>$(i).disabled=v)}
+const canBuild=()=>!!(S.p.field&&S.p.level);
+function nextChips(x){const l=(x||[]).slice();if(!S.rm&&canBuild())l.unshift({label:'Build my roadmap',fn:build});return l}
+function stage(){return S.rm?(Object.values(S.done).some(Boolean)?3:2):1}
+function drawSteps(){const b=$('steps');b.textContent='';[['01','Discover'],['02','Plan'],['03','Grow']].forEach(([n,t],i)=>{const d=el('div','st'+(stage()===i+1?' on':''));d.appendChild(el('b',null,n));d.appendChild(document.createTextNode(t));b.appendChild(d)})}
 
-function showStep(){
-const s=STEPS[S.step];msg(s.q,'b');setChips(s.chips);$('inp').placeholder=s.ph||'Type your answer…';
-}
+function drawProfile(flash){const box=$('fields');box.textContent='';
+FIELDS.forEach(([k,label])=>{const l=el('label','fl',label);const i=el('input','fi');i.value=S.p[k]||'';i.placeholder='Shared with your mentor';if(flash&&flash.includes(k))i.classList.add('flash');
+i.onchange=()=>{S.p[k]=i.value.trim();save();drawProfile();if(!S.rm)setChips(nextChips())};l.appendChild(i);box.appendChild(l)});
+const n=FIELDS.filter(([k])=>S.p[k]).length,pct=Math.round(n/FIELDS.length*100);
+$('pf').style.width=pct+'%';$('pp').textContent=pct+'%';$('pl').textContent=pct<60?'Profile completeness. The more you share, the more precise the guidance.':'Profile completeness';
+$('build').disabled=!canBuild();$('build').textContent=S.rm?'Rebuild roadmap':'Build my roadmap';drawSteps()}
 
-function progress(){
-if(!S.rm)return;let t=0,d=0;S.rm.roadmap.forEach((ph,i)=>(ph.courses||[]).forEach((c,j)=>{t++;if(S.done[i+'-'+j])d++}));
-const pct=t?Math.round(d/t*100):0;$('bar').style.display='block';$('plabel').style.display='block';
-$('fill').style.width=pct+'%';$('plabel').textContent='Progress: '+d+' of '+t+' resources done ('+pct+'%)';
-}
+function progress(){if(!S.rm)return;let t=0,d=0;S.rm.roadmap.forEach((ph,i)=>(ph.courses||[]).forEach((c,j)=>{t++;if(S.done[i+'-'+j])d++}));
+const pct=t?Math.round(d/t*100):0;const f=$('rf'),x=$('ptxt');if(f){f.style.width=pct+'%';x.textContent=d+' of '+t+' resources completed ('+pct+'%)'}drawSteps()}
+const gs=(t,p)=>'https://www.google.com/search?q='+encodeURIComponent(t+' '+(p||'')+' course');
+function drawPlan(){const box=$('plan');box.textContent='';if(!S.rm)return;const d=S.rm;
+box.appendChild(el('div','sh','Roadmap'));box.appendChild(el('p','sm',String(d.summary||'')));
+const bar=el('div','bar');const fill=el('i');fill.id='rf';bar.appendChild(fill);box.appendChild(bar);const pt=el('div','sm');pt.id='ptxt';box.appendChild(pt);
+if((d.gaps||[]).length){box.appendChild(el('div','sh','Skills to develop'));
+d.gaps.forEach(g=>{const r=el('div','gap');const p=String(g.priority||'medium').toLowerCase();r.appendChild(el('span','tag '+(['high','medium','low'].includes(p)?p:'medium'),p));
+r.appendChild(el('strong',null,String(g.skill||'')+'. '));r.appendChild(document.createTextNode(String(g.why||'')));box.appendChild(r)})}
+box.appendChild(el('div','sh','Learning plan'));
+(d.roadmap||[]).forEach((ph,i)=>{const b=el('div','ph');b.appendChild(el('span','n',String(i+1)));b.appendChild(el('h3',null,String(ph.phase||'').replace(/^Phase\s*\d+\s*[:.-]?\s*/i,'')));
+b.appendChild(el('div','sec',String(ph.weeks||'')+(ph.focus?(ph.weeks?'. ':'')+ph.focus:'')));
+(ph.courses||[]).forEach((co,j)=>{const key=i+'-'+j;const it=el('div','item'+(S.done[key]?' done':''));
+const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!S.done[key];cb.onchange=()=>{S.done[key]=cb.checked;it.classList.toggle('done',cb.checked);save();progress()};
+const sp=el('span','t');const a=el('a',null,String(co.title||''));a.href=gs(co.title,co.platform);a.target='_blank';a.rel='noopener noreferrer';
+sp.appendChild(a);sp.appendChild(document.createTextNode(' · '+(co.platform||'')+(co.free?' · free':'')));if(co.why)sp.appendChild(el('span','why',String(co.why)));
+const ask=el('button','ask','Ask');ask.type='button';ask.onclick=()=>{document.body.classList.remove('plan');$('tog').textContent='Profile and plan';submit('How should I start with “'+co.title+'”, and how does it fit me?')};
+it.append(cb,sp,ask);b.appendChild(it)});
+if(ph.project){const pj=el('div','sec');pj.textContent='Project: '+ph.project;b.appendChild(pj)}box.appendChild(b)});
+if((d.career_paths||[]).length){box.appendChild(el('div','sh','Career paths'));box.appendChild(el('p','sm',d.career_paths.join('  ·  ')))}
+progress()}
 
-function gsearch(title,plat){return 'https://www.google.com/search?q='+encodeURIComponent(title+' '+(plat||'')+' course')}
-
-function renderRoadmap(){
-const d=S.rm,c=el('div','rm');
-c.appendChild(el('h2',null,'Your personal roadmap'));
-c.appendChild(el('div',null,String(d.summary||'')));
-if(Array.isArray(d.gaps)&&d.gaps.length){c.appendChild(el('h3',null,'Skill gaps to close'));
-d.gaps.forEach(g=>{const r=el('div','gap');const p=String(g.priority||'medium').toLowerCase();
-r.appendChild(el('span','tag '+(['high','medium','low'].includes(p)?p:'medium'),p));
-r.appendChild(el('strong',null,String(g.skill||'')+': '));r.appendChild(document.createTextNode(String(g.why||'')));c.appendChild(r)})}
-(d.roadmap||[]).forEach((ph,i)=>{
-c.appendChild(el('h3',null,String(ph.phase||'')+(ph.weeks?' · '+ph.weeks:'')));
-c.appendChild(el('div','sec',String(ph.focus||'')));
-(ph.courses||[]).forEach((co,j)=>{const key=i+'-'+j;
-const it=el('div','item'+(S.done[key]?' done':''));
-const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!S.done[key];
-cb.onchange=()=>{S.done[key]=cb.checked;it.classList.toggle('done',cb.checked);save();progress();
-if(cb.checked)msg('Great job finishing “'+co.title+'”! 🎉 Ask me what to do next anytime.','b')};
-const sp=el('span');const a=el('a',null,String(co.title||''));a.href=gsearch(co.title,co.platform);a.target='_blank';a.rel='noopener noreferrer';
-sp.appendChild(a);sp.appendChild(document.createTextNode(' · '+(co.platform||'')+(co.free?' · free option':'')));
-const ask=el('button','ask','How to start?');ask.type='button';
-ask.onclick=()=>submit('How should I start with “'+co.title+'” and what will I get out of it?');
-it.append(cb,sp,ask);c.appendChild(it)});
-if(ph.project){const pj=el('div','proj');pj.appendChild(el('strong',null,'🛠 Project: '));pj.appendChild(document.createTextNode(String(ph.project)));c.appendChild(pj)}});
-if(Array.isArray(d.career_paths)&&d.career_paths.length)c.appendChild(el('p','sec','Career paths: '+d.career_paths.join(' · ')));
-chat.appendChild(c);progress();return c;
-}
-
-async function api(path,body){
-const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-const j=await r.json().catch(()=>({}));
-if(!r.ok)throw {code:j.error||('HTTP '+r.status)};
-return j;
-}
-
-async function build(){
-busy(true);setChips([]);const w=msg('Building your roadmap','b');w.classList.add('dots');
-try{
-const data=(await api('/api/roadmap',{profile:S.p})).roadmap;
-w.remove();S.rm=data;S.done={};save();renderRoadmap();
-msg('That’s your roadmap! Tick items as you finish them to track progress. Tap “How to start?” on any course, or ask me anything: salary, alternatives, study plans, interview prep.','b');
-setChips(['Make me a weekly schedule','What should I learn first?','Which skills pay the most?']);
-}catch(e){w.remove();msg((e&&e.code)||'Something went wrong. Type anything to try again.','b');S.retry=true}
-finally{busy(false)}
-}
-
-async function support(text,files){
-busy(true);setChips([]);
+async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||('HTTP '+r.status)};return j}
+function leaveHero(){document.body.classList.remove('hero');const h=$('hero');if(h)h.remove()}
+async function build(){if(!canBuild())return;leaveHero();busy(true);setChips([]);document.body.classList.remove('plan');$('tog').textContent='Profile and plan';
+const w=msg('Preparing your personal roadmap','b');w.classList.add('dots');
+try{const data=(await api('/api/roadmap',{profile:S.p})).roadmap;gone(w);S.rm=data;S.done={};save();drawProfile();drawPlan();
+msg('Your roadmap is ready. You will find it in the side panel with a progress tracker. Tick each resource as you complete it, or ask me to explain any step.','b');
+if(window.innerWidth<=860){document.body.classList.add('plan');$('tog').textContent='Mentor chat'}
+setChips(['Create a weekly schedule','What should I learn first?','Why this order?'])}
+catch(e){gone(w);msg((e&&e.code)||'Something went wrong. Please try again.','b');setChips(nextChips())}finally{busy(false);drawProfile()}}
+const compact=()=>S.rm?{gaps:(S.rm.gaps||[]).map(g=>g.skill),phases:(S.rm.roadmap||[]).map(p=>({phase:p.phase,courses:(p.courses||[]).map(c=>c.title)}))}:{};
+async function support(text,files){busy(true);setChips([]);
 S.hist.push({role:'user',content:text+(files.length?' [attached: '+files.map(a=>a.file.name).join(', ')+']':'')});
-const w=msg('Thinking','b');w.classList.add('dots');
-try{
-const fd=new FormData();
-fd.append('message',text);fd.append('profile',JSON.stringify(S.p));fd.append('roadmap',JSON.stringify(S.rm||{}));
+const w=msg(files.some(a=>a.kind==='audio')?'Listening':files.length?'Reading your files':'Thinking','b');w.classList.add('dots');
+try{const fd=new FormData();fd.append('message',text);fd.append('profile',JSON.stringify(S.p));fd.append('roadmap',JSON.stringify(compact()));
 fd.append('done',JSON.stringify(Object.keys(S.done).filter(k=>S.done[k])));fd.append('history',JSON.stringify(S.hist.slice(-9,-1)));
 files.forEach(a=>fd.append('files',a.file,a.file.name));
-const r=await fetch('/api/chat',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));
-if(!r.ok)throw {code:j.error||('HTTP '+r.status)};
-w.classList.remove('dots');w.textContent=j.reply;S.hist.push({role:'assistant',content:j.reply});save();
-if(S.rm)setChips(['Explain simply','What next?','Give me a 4-week plan']);else if(STEPS[S.step])setChips(STEPS[S.step].chips);
-}catch(e){w.classList.remove('dots');w.textContent=(e&&e.code)||'I couldn’t answer just now. Please try again.';if(!S.rm&&STEPS[S.step])setChips(STEPS[S.step].chips)}
-finally{busy(false);$('inp').focus()}
-}
-
-function submit(text){
-text=(text||'').trim();if($('send').disabled)return;
-const files=pend.slice();if(!text&&!files.length)return;
-$('inp').value='';pend=[];drawTray();
+const r=await fetch('/api/chat',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));if(!r.ok)throw{code:j.error||('HTTP '+r.status)};
+w.classList.remove('dots');await typeOut(w,j.reply);S.hist.push({role:'assistant',content:j.reply});
+const learned=Object.keys(j.profile||{});Object.assign(S.p,j.profile||{});save();drawProfile(learned);
+let ch=nextChips(j.suggestions);if(j.ready&&!S.rm&&S.p.field&&!ch.length)ch=[{label:'Build my roadmap',fn:build}];setChips(ch)}
+catch(e){w.classList.remove('dots');w.textContent=(e&&e.code)||'I could not answer just now. Please try again.';setChips(nextChips())}
+finally{busy(false);$('inp').focus()}}
+function submit(text){text=(text||'').trim();if($('send').disabled)return;const files=pend.slice();if(!text&&!files.length)return;
+leaveHero();$('inp').value='';pend=[];drawTray();
 msg((text||'')+(files.length?(text?'\n':'')+files.map(a=>a.label).join('\n'):''),'u');
-if(files.length||S.rm){support(text||'Please look at what I sent and tell me what stands out and what I should do next.',files);return}
-if(S.retry){S.retry=false;build();return}
-const s=STEPS[S.step];S.p[s.k]=text;S.step++;save();
-if(S.step<STEPS.length)showStep();else build();
-}
+support(text||'Please look at what I sent and tell me what stands out and what I should do next.',files)}
 
-let pend=[];
-function drawTray(){const t=$('tray');t.textContent='';pend.forEach((a,i)=>{const c=el('span','pill',a.label+'  ✕');c.title='Remove';c.onclick=()=>{pend.splice(i,1);drawTray()};t.appendChild(c)})}
-function addFiles(list){for(const f of list){
-if(pend.length>=4){msg('You can attach up to 4 items per message.','b');break}
+function drawTray(){const t=$('tray');t.textContent='';pend.forEach((a,i)=>{const c=el('span','pill',a.label+'   ×');c.title='Remove';c.onclick=()=>{pend.splice(i,1);drawTray()};t.appendChild(c)})}
+function addFiles(list){for(const f of list){if(pend.length>=4){msg('You can attach up to 4 items per message.','b');break}
 if(f.size>4*1024*1024){msg('“'+f.name+'” is over 4 MB. Please use a smaller file.','b');continue}
-pend.push({file:f,label:(f.type.startsWith('image/')?'🖼 ':f.type.startsWith('audio/')?'🎤 ':'📎 ')+f.name})}drawTray()}
-$('att').onclick=()=>$('file').click();
-$('file').onchange=()=>{addFiles($('file').files);$('file').value=''};
-$('pic').onclick=()=>$('img').click();
-$('img').onchange=()=>{addFiles($('img').files);$('img').value=''};
+const kind=f.type.startsWith('image/')?'image':f.type.startsWith('audio/')?'audio':'file';pend.push({file:f,kind,label:(kind==='image'?'Image: ':kind==='audio'?'Voice: ':'Document: ')+f.name})}drawTray()}
+$('att').onclick=()=>$('file').click();$('file').onchange=()=>{addFiles($('file').files);$('file').value=''};
+$('pic').onclick=()=>$('img').click();$('img').onchange=()=>{addFiles($('img').files);$('img').value=''};
+async function toWav(blob){const ctx=new(window.AudioContext||window.webkitAudioContext)();const dec=await ctx.decodeAudioData(await blob.arrayBuffer());ctx.close();
+const rate=16000,off=new OfflineAudioContext(1,Math.max(1,Math.ceil(dec.duration*rate)),rate);const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+const d=(await off.startRendering()).getChannelData(0);const v=new DataView(new ArrayBuffer(44+d.length*2));const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
+for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}return v.buffer}
+let rec=null,rt=null,rs=0;
+$('mic').onclick=async()=>{if(rec){rec.stop();return}
+try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];const mr=new MediaRecorder(stream);rec=mr;
+mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(rt);rec=null;const secs=Math.round((Date.now()-rs)/1000);$('mic').classList.remove('rec');$('mic').innerHTML=IC.mic;
+try{const wav=await toWav(new Blob(ch));addFiles([new File([wav],'voice-message.wav',{type:'audio/wav'})]);
+const last=pend[pend.length-1];if(last&&last.file.name==='voice-message.wav'){last.label='Voice message ('+secs+'s)';drawTray()}}
+catch(e){msg('I could not process that recording. Please try again.','b')}};
+mr.start();rs=Date.now();$('mic').classList.add('rec');$('mic').textContent='Stop 0s';
+rt=setInterval(()=>{const s=Math.round((Date.now()-rs)/1000);$('mic').textContent='Stop '+s+'s';if(s>=120)mr.stop()},500)}
+catch(e){msg('I cannot use the microphone. Please allow microphone access in your browser and try again.','b')}};
 
-// Voice: record in the browser, convert to 16 kHz mono WAV (works everywhere), then attach.
-async function toWav(blob){
-const ctx=new (window.AudioContext||window.webkitAudioContext)();
-const dec=await ctx.decodeAudioData(await blob.arrayBuffer());ctx.close();
-const rate=16000,off=new OfflineAudioContext(1,Math.max(1,Math.ceil(dec.duration*rate)),rate);
-const src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
-const d=(await off.startRendering()).getChannelData(0);
-const v=new DataView(new ArrayBuffer(44+d.length*2));
-const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
-w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
-v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
-for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
-return v.buffer;
-}
-let rec=null,recTimer=null,recStart=0;
-$('mic').onclick=async()=>{
-if(rec){rec.stop();return}
-try{
-const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-const chunks=[];const mr=new MediaRecorder(stream);rec=mr;
-mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-mr.onstop=async()=>{
-stream.getTracks().forEach(t=>t.stop());clearInterval(recTimer);rec=null;
-const secs=Math.round((Date.now()-recStart)/1000);$('mic').classList.remove('rec');$('mic').textContent='🎤';
-try{const wav=await toWav(new Blob(chunks));
-addFiles([new File([wav],'voice-message.wav',{type:'audio/wav'})]);
-const last=pend[pend.length-1];if(last&&last.file.name==='voice-message.wav'){last.label='🎤 Voice message ('+secs+'s)';drawTray()}
-}catch(e){msg('I couldn’t process that recording. Please try again.','b')}
-};
-mr.start();recStart=Date.now();$('mic').classList.add('rec');$('mic').textContent='⏹ 0s';
-recTimer=setInterval(()=>{const s=Math.round((Date.now()-recStart)/1000);$('mic').textContent='⏹ '+s+'s';if(s>=120)mr.stop()},500);
-}catch(e){msg('I can’t use the microphone. Please allow microphone access in your browser and try again.','b')}
-};
-
+function hero(){const h=el('div');h.id='hero';h.appendChild(el('p','eyebrow','AI career mentor'));
+const t=el('h1');t.append('Learn what your degree ',el('em',null,'does not'),' teach you.');h.appendChild(t);
+h.appendChild(el('p','lead','Personal guidance for university students: discover your strengths, close skill gaps and follow a clear plan towards the career you want.'));
+const g=el('div','start');
+[['01','Review my CV','Upload it and receive specific, honest feedback',()=>$('file').click()],
+['02','Help me find direction','Tell me about yourself and I will guide you',()=>submit('I am not sure what to learn next. Can you help me find direction?')],
+['03','Plan my semester','A realistic plan alongside your coursework',()=>submit('Help me plan my semester so I build real skills alongside my classes.')],
+['04','Prepare for internships','What employers look for in your field',()=>submit('What do I need to become internship-ready in my field?')]]
+.forEach(([n,tt,d,fn])=>{const b=el('button','sc');b.type='button';b.appendChild(el('small',null,n));b.appendChild(el('b',null,tt));b.appendChild(el('span',null,d));b.onclick=fn;g.appendChild(b)});
+h.appendChild(g);chat.appendChild(h)}
 $('f').addEventListener('submit',e=>{e.preventDefault();submit($('inp').value)});
-$('reset').onclick=()=>{try{localStorage.removeItem('btc_v2')}catch(e){}S={step:0,p:{},rm:null,done:{},hist:[]};chat.textContent='';$('bar').style.display='none';$('plabel').style.display='none';showStep()};
-
-load();
-if(S.rm){msg('Welcome back! Your roadmap is saved. Pick up where you left off 👇','b');renderRoadmap();
-S.hist.filter(m=>m.role==='assistant').slice(-1).forEach(m=>msg(m.content,'b'));setChips(['What should I do next?','Make me a weekly schedule'])}
-else if(S.step>0&&S.step<STEPS.length)showStep();
-else showStep();
+$('build').onclick=build;
+$('tog').onclick=()=>{const on=document.body.classList.toggle('plan');$('tog').textContent=on?'Mentor chat':'Profile and plan'};
+$('reset').onclick=()=>{try{localStorage.removeItem('btc_v4')}catch(e){}S={p:{},rm:null,done:{},hist:[]};pend=[];drawTray();chat.textContent='';setChips([]);document.body.classList.remove('plan');init()};
+function init(){drawProfile();drawPlan();
+if(S.hist.length||S.rm){document.body.classList.remove('hero');msg(S.rm?'Welcome back. Your profile and roadmap are saved. What would you like to work on today?':'Welcome back. Let us continue where we left off.','b');setChips(nextChips(S.rm?['What should I do next?','Create a weekly schedule']:[]))}
+else{document.body.classList.add('hero');hero()}}
+init();
 </script>
 </body>
 </html>
