@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Classroom – AI Mentor</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#5d6577;--accent:#4f46e5;--accent-t:#fff;--line:#e3e6ee;--bot:#eceefa;--hi:#e11d48;--md:#d97706;--lo:#059669;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c1f2b;--text:#eceef5;--muted:#9aa2b6;--accent:#818cf8;--accent-t:#12141c;--line:#2d3243;--bot:#262a3a}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c1f2b;--text:#eceef5;--muted:#9aa2b6;--accent:#818cf8;--accent-t:#12141c;--line:#2d3243;--bot:#262a3a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line);padding:10px 16px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:1.1rem;margin:0}
+.link{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem;text-decoration:underline;padding:4px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--lo);transition:width .4s}
+#plabel{font-size:.78rem;color:var(--muted);display:none}
+#chat{max-width:760px;margin:0 auto;padding:16px 16px 200px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px;margin:8px 0;white-space:pre-wrap;word-wrap:break-word}
+.m.b{background:var(--bot);border-bottom-left-radius:4px}
+.m.u{background:var(--accent);color:var(--accent-t);margin-left:auto;border-bottom-right-radius:4px}
+.rm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.rm h2{font-size:1.05rem;margin:0 0 6px}
+.rm h3{font-size:.95rem;margin:14px 0 2px;border-left:3px solid var(--accent);padding-left:8px}
+.sec{color:var(--muted);font-size:.85rem;margin:0 0 4px 11px}
+.gap{padding:6px 0;border-top:1px solid var(--line);font-size:.92rem}
+.tag{font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid currentColor;margin-right:6px;text-transform:uppercase}
+.high{color:var(--hi)}.medium{color:var(--md)}.low{color:var(--lo)}
+.item{display:flex;align-items:flex-start;gap:8px;padding:6px 0 6px 11px}
+.item input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
+.item.done span{text-decoration:line-through;opacity:.55}
+.ask{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--accent);border-radius:99px;font-size:.78rem;padding:2px 10px;cursor:pointer}
+a{color:var(--accent)}
+.proj{margin:4px 0 0 11px;font-size:.9rem}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#chips button{border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:99px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+form{display:flex;gap:8px}
+#inp{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text);font:inherit}
+#send{border:0;background:var(--accent);color:var(--accent-t);border-radius:99px;padding:0 20px;font:inherit;font-weight:700;cursor:pointer}
+#send:disabled{opacity:.5}
+.dots::after{content:"…";animation:b 1s infinite}@keyframes b{50%{opacity:.2}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><h1>🎓 Beyond the Classroom</h1><button class="link" id="reset">Start over</button></div>
+<div id="plabel"></div><div class="bar" id="bar"><i id="fill"></i></div>
+</div></header>
+<div id="chat" aria-live="polite"></div>
+<footer><div class="wrap"><div id="chips"></div>
+<form id="f"><input id="inp" autocomplete="off" placeholder="Type your answer…"><button id="send">Send</button></form></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const chat=$('chat');
+const STEPS=[
+{k:'level',q:"Hi! I’m your AI career mentor 👋 Let’s find what you should learn beyond the classroom. First, what’s your current education level?",chips:["High school","Diploma","Bachelor’s (studying)","Bachelor’s (done)","Master’s","PhD"]},
+{k:'field',q:"Nice. What’s your field or major?",ph:"e.g. Computer Science, Economics, Biology"},
+{k:'goal',q:"What do you want to become or do after studies? Pick one or type your own.",chips:["Not sure yet","Get a great job","Freelance / earn online","Start a business","Research / higher studies"]},
+{k:'hours',q:"How much time can you study each week?",chips:["3–5 hours","6–10 hours","11–20 hours","20+ hours"]},
+{k:'skills',q:"Last one: which skills do you already have? (tools, languages, hobbies, anything)",chips:["Nothing yet"],ph:"e.g. Python basics, Excel, public speaking"}
+];
+let S={step:0,p:{},rm:null,done:{},hist:[]};
+function save(){try{localStorage.setItem('btc_v2',JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem('btc_v2')||'null');if(s&&s.p)S=s}catch(e){}}
+
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function msg(text,who){const m=el('div','m '+who,text);chat.appendChild(m);m.scrollIntoView({block:'end',behavior:'smooth'});return m}
+function setChips(list){const c=$('chips');c.textContent='';(list||[]).forEach(t=>{const b=el('button',null,t);b.type='button';b.onclick=()=>submit(t);c.appendChild(b)})}
+function busy(v){$('send').disabled=v;$('inp').disabled=v}
+
+function showStep(){
+const s=STEPS[S.step];msg(s.q,'b');setChips(s.chips);$('inp').placeholder=s.ph||'Type your answer…';
+}
+
+function progress(){
+if(!S.rm)return;let t=0,d=0;S.rm.roadmap.forEach((ph,i)=>(ph.courses||[]).forEach((c,j)=>{t++;if(S.done[i+'-'+j])d++}));
+const pct=t?Math.round(d/t*100):0;$('bar').style.display='block';$('plabel').style.display='block';
+$('fill').style.width=pct+'%';$('plabel').textContent='Progress: '+d+' of '+t+' resources done ('+pct+'%)';
+}
+
+function gsearch(title,plat){return 'https://www.google.com/search?q='+encodeURIComponent(title+' '+(plat||'')+' course')}
+
+function renderRoadmap(){
+const d=S.rm,c=el('div','rm');
+c.appendChild(el('h2',null,'Your personal roadmap'));
+c.appendChild(el('div',null,String(d.summary||'')));
+if(Array.isArray(d.gaps)&&d.gaps.length){c.appendChild(el('h3',null,'Skill gaps to close'));
+d.gaps.forEach(g=>{const r=el('div','gap');const p=String(g.priority||'medium').toLowerCase();
+r.appendChild(el('span','tag '+(['high','medium','low'].includes(p)?p:'medium'),p));
+r.appendChild(el('strong',null,String(g.skill||'')+': '));r.appendChild(document.createTextNode(String(g.why||'')));c.appendChild(r)})}
+(d.roadmap||[]).forEach((ph,i)=>{
+c.appendChild(el('h3',null,String(ph.phase||'')+(ph.weeks?' · '+ph.weeks:'')));
+c.appendChild(el('div','sec',String(ph.focus||'')));
+(ph.courses||[]).forEach((co,j)=>{const key=i+'-'+j;
+const it=el('div','item'+(S.done[key]?' done':''));
+const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!S.done[key];
+cb.onchange=()=>{S.done[key]=cb.checked;it.classList.toggle('done',cb.checked);save();progress();
+if(cb.checked)msg('Great job finishing “'+co.title+'”! 🎉 Ask me what to do next anytime.','b')};
+const sp=el('span');const a=el('a',null,String(co.title||''));a.href=gsearch(co.title,co.platform);a.target='_blank';a.rel='noopener noreferrer';
+sp.appendChild(a);sp.appendChild(document.createTextNode(' · '+(co.platform||'')+(co.free?' · free option':'')));
+const ask=el('button','ask','How to start?');ask.type='button';
+ask.onclick=()=>submit('How should I start with “'+co.title+'” and what will I get out of it?');
+it.append(cb,sp,ask);c.appendChild(it)});
+if(ph.project){const pj=el('div','proj');pj.appendChild(el('strong',null,'🛠 Project: '));pj.appendChild(document.createTextNode(String(ph.project)));c.appendChild(pj)}});
+if(Array.isArray(d.career_paths)&&d.career_paths.length)c.appendChild(el('p','sec','Career paths: '+d.career_paths.join(' · ')));
+chat.appendChild(c);progress();return c;
+}
+
+async function api(path,body){
+const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+const j=await r.json().catch(()=>({}));
+if(!r.ok)throw {code:j.error||('HTTP '+r.status)};
+return j;
+}
+
+async function build(){
+busy(true);setChips([]);const w=msg('Building your roadmap','b');w.classList.add('dots');
+try{
+const data=(await api('/api/roadmap',{profile:S.p})).roadmap;
+w.remove();S.rm=data;S.done={};save();renderRoadmap();
+msg('That’s your roadmap! Tick items as you finish them to track progress. Tap “How to start?” on any course, or ask me anything: salary, alternatives, study plans, interview prep.','b');
+setChips(['Make me a weekly schedule','What should I learn first?','Which skills pay the most?']);
+}catch(e){w.remove();msg((e&&e.code)||'Something went wrong. Type anything to try again.','b');S.retry=true}
+finally{busy(false)}
+}
+
+async function ask(text){
+busy(true);setChips([]);S.hist.push({role:'user',content:text});
+const w=msg('Thinking','b');w.classList.add('dots');
+try{
+const r=await api('/api/chat',{profile:S.p,roadmap:S.rm,done:Object.keys(S.done).filter(k=>S.done[k]),history:S.hist.slice(-8)});
+w.classList.remove('dots');w.textContent=r.reply;S.hist.push({role:'assistant',content:r.reply});save();
+setChips(['Explain simply','What next?','Give me a 4-week plan']);
+}catch(e){w.classList.remove('dots');w.textContent=(e&&e.code)||'I couldn’t answer just now. Please try again.'}
+finally{busy(false);$('inp').focus()}
+}
+
+function submit(text){
+text=(text||'').trim();if(!text||$('send').disabled)return;$('inp').value='';msg(text,'u');
+if(S.rm){ask(text);return}
+if(S.retry){S.retry=false;build();return}
+const s=STEPS[S.step];S.p[s.k]=text;S.step++;save();
+if(S.step<STEPS.length)showStep();else build();
+}
+
+$('f').addEventListener('submit',e=>{e.preventDefault();submit($('inp').value)});
+$('reset').onclick=()=>{try{localStorage.removeItem('btc_v2')}catch(e){}S={step:0,p:{},rm:null,done:{},hist:[]};chat.textContent='';$('bar').style.display='none';$('plabel').style.display='none';showStep()};
+
+load();
+if(S.rm){msg('Welcome back! Your roadmap is saved. Pick up where you left off 👇','b');renderRoadmap();
+S.hist.filter(m=>m.role==='assistant').slice(-1).forEach(m=>msg(m.content,'b'));setChips(['What should I do next?','Make me a weekly schedule'])}
+else if(S.step>0&&S.step<STEPS.length)showStep();
+else showStep();
+</script>
+</body>
+</html>
